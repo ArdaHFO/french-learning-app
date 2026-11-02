@@ -33,7 +33,7 @@ class IoLexicalTransport implements LexicalTransport {
         final request = await client.getUrl(uri);
         request.followRedirects = false;
         request.headers.set(HttpHeaders.userAgentHeader,
-            'FrenchApp/0.1 (+https://github.com/ArdaHFO/FrenchApp)');
+            'FrenchApp/0.1 (+https://github.com/ArdaHFO/french-learning-app)');
         request.headers.set(HttpHeaders.acceptHeader, 'application/json');
         final response = await request.close();
         if (response.contentLength > maxBytes) throw LexicalBodyTooLarge();

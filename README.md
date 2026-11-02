@@ -1,4 +1,6 @@
-<h1 align="center">FrenchApp</h1>
+French Learning App helps you practice French with vocabulary cards, short lessons, stories and quizzes.
+
+<h1 align="center">French Learning App</h1>
 
 <p align="center"><strong>A little French. A little progress. Every day.</strong></p>
 <p align="center">An Android learning app built with Flutter, combining French vocabulary, conjugation and grammar with a playful learning journey.</p>
@@ -14,7 +16,7 @@
 
 Practice with swipeable cards, explore branching stories, build French sentences and revisit what you have learned through spaced repetition. A bundled SQLite database keeps the core learning experience available offline, while optional dictionary enrichment and song playback connect to online services.
 
-**This is an Android development project with a Turkish interface and French learning content.** The package version is `0.1.0+1`. There is currently no downloadable GitHub Release. English and Turkish README files describe the project, and much of the detailed project documentation is Turkish.
+**This is an Android development project with a Turkish interface and French learning content.** The installed application currently uses the name FrenchApp. The package version is `0.1.0+1`. There is currently no downloadable GitHub Release. English and Turkish README files describe the project, and much of the detailed project documentation is Turkish.
 
 ## Run on Android
 
@@ -27,8 +29,8 @@ Practice with swipeable cards, explore branching stories, build French sentences
 | Connectivity | Needed for dependency installation, online enrichment and streamed songs |
 
 ```sh
-git clone https://github.com/ArdaHFO/FrenchApp.git
-cd FrenchApp
+git clone https://github.com/ArdaHFO/french-learning-app.git
+cd french-learning-app
 flutter pub get
 flutter run --debug
 ```

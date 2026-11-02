@@ -1,4 +1,6 @@
-<h1 align="center">FrenchApp</h1>
+French Learning App, kelime kartları, kısa dersler, hikâyeler ve sınavlarla Fransızca çalışmana yardımcı olur.
+
+<h1 align="center">French Learning App</h1>
 
 <p align="center"><strong>Her gün biraz Fransızca. Her gün biraz ilerleme.</strong></p>
 <p align="center">Fransızca kelime, fiil çekimi ve dilbilgisini oyunlaştırılmış bir öğrenme yolculuğunda birleştiren Flutter tabanlı Android uygulaması.</p>
@@ -14,7 +16,7 @@
 
 Kaydırmalı kartlarla çalış, dallanan hikâyeleri keşfet, Fransızca cümle kur ve aralıklı tekrarla öğrendiklerini pekiştir. Paketle gelen SQLite veritabanı temel öğrenmeyi çevrimdışı kullanılabilir tutar. İsteğe bağlı sözlük zenginleştirmesi ve şarkı oynatma çevrimiçi hizmetlerden yararlanır.
 
-**Proje, Türkçe arayüz ve Fransızca öğrenme içeriği sunan bir Android geliştirme çalışmasıdır.** Paket sürümü `0.1.0+1`. Şu anda GitHub Releases üzerinden indirilebilir bir sürüm yoktur. README belgeleri İngilizce ve Türkçedir, ayrıntılı proje belgelerinin çoğu Türkçedir.
+**Proje, Türkçe arayüz ve Fransızca öğrenme içeriği sunan bir Android geliştirme çalışmasıdır.** Kurulu uygulamada şu anda FrenchApp adı kullanılır. Paket sürümü `0.1.0+1`. Şu anda GitHub Releases üzerinden indirilebilir bir sürüm yoktur. README belgeleri İngilizce ve Türkçedir, ayrıntılı proje belgelerinin çoğu Türkçedir.
 
 ## Android'de çalıştır
 
@@ -27,8 +29,8 @@ Kaydırmalı kartlarla çalış, dallanan hikâyeleri keşfet, Fransızca cümle
 | Bağlantı | Bağımlılık kurulumu, çevrimiçi sözlük ve şarkılar için gerekli |
 
 ```sh
-git clone https://github.com/ArdaHFO/FrenchApp.git
-cd FrenchApp
+git clone https://github.com/ArdaHFO/french-learning-app.git
+cd french-learning-app
 flutter pub get
 flutter run --debug
 ```
