@@ -1,32 +1,26 @@
-French Learning App helps you practice French with vocabulary cards, short lessons, stories and quizzes.
+French Learning App helps you study French with vocabulary cards, conjugation exercises, stories and quizzes.
 
 <h1 align="center">French Learning App</h1>
 
-<p align="center"><strong>A little French. A little progress. Every day.</strong></p>
-<p align="center">An Android learning app built with Flutter, combining French vocabulary, conjugation and grammar with a playful learning journey.</p>
-
 <p align="center">
   <strong>English</strong> · <a href="README.tr.md">Türkçe</a><br />
-  <a href="#run-on-android"><strong>Run on Android</strong></a> ·
+  <a href="#run-on-android">Run on Android</a> ·
   <a href="docs/DEVELOPMENT.md">Development guide</a> ·
-  <a href="TEST.md">Device testing guide</a>
+  <a href="TEST.md">Device testing</a>
 </p>
 
----
+The app has a Turkish interface and keeps its French learning content in a bundled SQLite database. Vocabulary practice, lessons and quizzes work offline. Dictionary enrichment and song playback use online services.
 
-Practice with swipeable cards, explore branching stories, build French sentences and revisit what you have learned through spaced repetition. A bundled SQLite database keeps the core learning experience available offline, while optional dictionary enrichment and song playback connect to online services.
-
-**This is an Android development project with a Turkish interface and French learning content.** The installed application currently uses the name FrenchApp. The package version is `0.1.0+1`. There is currently no downloadable GitHub Release. English and Turkish README files describe the project, and much of the detailed project documentation is Turkish.
+This is a Flutter Android project, currently version **`0.1.0+1`**. It appears on the device as **FrenchApp**. There is no downloadable GitHub Release yet, so you need to build it from source. Most of the detailed project documentation is in Turkish.
 
 ## Run on Android
 
-| Requirement | Project configuration |
+| Requirement | Version or setup |
 | --- | --- |
-| Flutter | 3.44.9 in the repository CI workflow |
-| Dart | `>=3.4.0 <4.0.0` in `pubspec.yaml` |
-| Android tools | JDK 17, Android SDK and a configured device or emulator |
-| Content | Bundled `assets/db/content.db` and its version marker |
-| Connectivity | Needed for dependency installation, online enrichment and streamed songs |
+| Flutter | 3.44.9, as used in CI |
+| Dart | `>=3.4.0 <4.0.0` |
+| Android tools | JDK 17, Android SDK, and a device or emulator |
+| Content | `assets/db/content.db` and its version marker, included in the repo |
 
 ```sh
 git clone https://github.com/ArdaHFO/french-learning-app.git
@@ -35,43 +29,35 @@ flutter pub get
 flutter run --debug
 ```
 
-Select your level or take the placement test, then start a vocabulary session or open the learning journey. A local debug APK can be built with `flutter build apk --debug`. The output is `build/app/outputs/flutter-apk/app-debug.apk`.
+Choose your level or take the placement test, then open a vocabulary session or the learning journey. Dependency installation needs an internet connection.
 
-Release builds require your own private signing configuration. The Android build deliberately stops if release signing is missing. See the [development guide](docs/DEVELOPMENT.md).
+To make a debug APK, run `flutter build apk --debug`. The file is written to `build/app/outputs/flutter-apk/app-debug.apk`. Release builds require your own private signing configuration and stop if it is missing. See the [development guide](docs/DEVELOPMENT.md) for setup.
 
-## Inside the app
+## What you can practice
 
-- **Vocabulary that comes back at the right time.** Swipe sessions, spaced repetition, difficult-word and starred decks, themes and idioms.
-- **Conjugation in context.** Tense selection, conjugation tables and a dedicated reflexive-verb practice arena.
-- **Grammar from A1 to C2.** Nineteen lessons, with links into related practice.
-- **A journey with variety.** Branching stories, sentence construction, a station-based quiz map and free quiz sessions.
-- **Listening and songs.** Device text-to-speech, story listening modes and online song activities. Internet videos and recordings are not embedded in the APK.
-- **Progress you can keep.** Local progress, streaks, XP, coins, achievements, companion customization and backup/restore.
-- **A connected dictionary.** French–Turkish search, accent-insensitive matching, word families and optional online lexical detail.
+- **Vocabulary.** Swipe through cards, review words with spaced repetition, and use difficult-word, starred, theme and idiom decks.
+- **Verbs and grammar.** Choose tenses, consult conjugation tables, practice reflexive verbs, and work through 19 grammar lessons spanning A1–C2.
+- **Reading and sentence building.** Follow branching stories, put sentences together, or use the station map and free quizzes.
+- **Listening.** Use device text-to-speech, story listening modes and online song activities. External videos and recordings are not bundled in the APK.
+- **Dictionary.** Search French–Turkish entries without having to type accents, explore word families, and optionally fetch more lexical detail online.
 
-The existing content inventory reports 15,423 entries including 128 idioms, 17,832 example sentences, 2,698 verbs and 121,354 conjugation rows. These describe the bundled corpus, not a claim that every entry has been manually reviewed.
+Progress, streaks, XP, coins, achievements and companion settings are saved locally. Backup and restore include both learning progress and the game profile.
 
-## Learning and data
+## Content and storage
 
-| Area | How it works |
-| --- | --- |
-| Core content | Read from the bundled SQLite database |
-| Learning progress | Stored locally in `progress.db` |
-| Backups | Include learning progress and the game profile |
-| Dictionary enrichment | Optional network lookup with a separate cache |
-| Speech and media | Device TTS and external playback services |
+The bundled inventory contains **15,423 entries**, including **128 idioms**, **17,832 example sentences**, **2,698 verbs** and **121,354 conjugation rows**. These are corpus counts. They do not mean every entry has been manually reviewed.
 
-Core learning is designed to remain usable when enrichment is unavailable. Dictionary-only or weakly verified translations are kept out of the learning, journey and quiz pools according to the repository's content-safety rules. Use the card's flag action to record content that needs review.
+Learning progress is stored in `progress.db`. Online dictionary results use a separate cache, and core practice remains available when enrichment fails. Dictionary-only and weakly verified translations are excluded from the learning, journey and quiz pools under the project's content rules. Flag a card in the app when its content needs review.
 
-## Validation and current limits
+Editorial review is still incomplete, particularly at higher levels. Some theme assignments and idiom translations need further work. The [content pipeline](DATA_PIPELINE.md) and [content reports](content/reports/) describe the data and review process.
 
-The [recorded validation baseline dated 27 September 2026](codex_reports/17_FINAL_VALIDATION_AND_RELEASE_BASELINE.md) reports 304 passing Flutter tests, 86 Python tests with 10 environment-related skips, analyzer and content-validator passes, and a successful debug APK build. Those are historical results for the candidate identified in that report. They were not rerun for this documentation update.
+## Tests and remaining work
 
-The [quality workflow](.github/workflows/quality.yml) defines analyzer, database, Python and Flutter checks. Desktop tests do not establish physical-device behavior for TTS, audio focus, YouTube/WebView or sudden process termination.
+The [27 September 2026 validation report](codex_reports/17_FINAL_VALIDATION_AND_RELEASE_BASELINE.md) records 304 passing Flutter tests, 86 Python tests with 10 environment-related skips, successful analyzer and content checks, and a debug APK build. These results apply to the candidate recorded in that report. They have not been rerun for this README edit.
 
-Content review is incomplete, especially at higher levels. Theme assignments and some idiom translations remain coarse. Notifications are not implemented. No Play Store or release-signed distribution is claimed.
+The [quality workflow](.github/workflows/quality.yml) runs analyzer, database, Python and Flutter checks. TTS, audio focus, YouTube/WebView behavior and recovery after process termination still need physical-device testing. Notifications are not implemented, and there is no Play Store or release-signed distribution.
 
-## Project map
+## Code and documentation
 
 ```text
 lib/app/            Application state, theme and navigation
@@ -86,16 +72,10 @@ test/               Flutter tests
 codex_reports/      Historical audits and validation evidence
 ```
 
-## Documentation and contributions
+See the [development guide](docs/DEVELOPMENT.md), [device testing guide](TEST.md), [project plan](PLAN.md) and [completed-work report](codex_reports/MASTER_COMPLETION_REPORT.md) for more detail.
 
-- [Development and builds](docs/DEVELOPMENT.md)
-- [Device testing](TEST.md)
-- [Product and technical plan](PLAN.md)
-- [Content pipeline](DATA_PIPELINE.md) · [Content reports](content/reports/)
-- [Completed-work report](codex_reports/MASTER_COMPLETION_REPORT.md)
+For bugs, include the app and Android versions, device and steps to reproduce. For content corrections, include the word or lesson and the text that needs fixing. Changes to learning data should preserve its version markers and source attribution.
 
-For a bug report, include the app version, device, Android version and exact steps. For a learning-content issue, include the word or lesson and the problematic text. Keep changes focused and preserve the bundled database, version markers and attribution unless the change explicitly concerns the content pipeline.
+## License
 
-## License and credits
-
-Project code is available under the [MIT license](LICENSE). Learning data, recordings and other third-party material have their own terms. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), including the documented restrictions around FLELex, before redistributing content. Code licensing does not replace those source-specific terms.
+The code uses the [MIT license](LICENSE). Learning data, recordings and other third-party material have separate terms. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), including the FLELex restrictions, before redistributing content.
