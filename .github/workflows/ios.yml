@@ -1,0 +1,92 @@
+name: FrenchApp iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/ios-toolchain, ci/frenchapp-ios]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frenchapp-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+  DART_SUPPRESS_ANALYTICS: 'true'
+  COCOAPODS_DISABLE_STATS: 'true'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  ios:
+    # No paid runners, signing credentials, uploads or distribution.
+    if: github.repository_id == '1391153715' && github.event.repository.visibility == 'public'
+    name: ${{ github.ref == 'refs/heads/ci/ios-toolchain' && 'Toolchain only (sample app)' || 'FrenchApp + StoreKit + unsigned build' }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - name: Check out FrenchApp
+        if: github.ref != 'refs/heads/ci/ios-toolchain'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Require the iOS application and test inputs
+        if: github.ref != 'refs/heads/ci/ios-toolchain'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in pubspec.lock tool/ios_check.sh tool/ios_source.py \
+            ios/Runner.xcodeproj/project.pbxproj ios/RunnerTests/RunnerTests.swift \
+            ios/FrenchApp.storekit test/plus_test.dart; do
+            test -s "$file" || { echo "::error::Missing $file on this ref. FrenchApp was not tested."; exit 1; }
+          done
+          python3 -B tool/ios_source.py
+
+      - name: Set up Flutter 3.44.9
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: '3.44.9'
+          channel: stable
+          cache: false
+
+      - name: Inspect Apple toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter --version
+          pod --version
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available
+
+      - name: Verify runner with a disposable Flutter sample only
+        if: github.ref == 'refs/heads/ci/ios-toolchain'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '## Toolchain only. FrenchApp and Plus were not tested.' >> "$GITHUB_STEP_SUMMARY"
+          cd "$RUNNER_TEMP"
+          flutter create --platforms=ios --no-pub runner_probe
+          cd runner_probe
+          flutter pub get
+          flutter test --no-pub
+          flutter build ios --simulator --debug --no-pub
+          test -d build/ios/iphonesimulator/Runner.app
+          flutter build ios --release --no-codesign --no-pub
+          test -d build/ios/iphoneos/Runner.app
+          echo 'Flutter sample tests and both sample builds passed.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run FrenchApp tests, iPhone simulator, StoreKit and unsigned release
+        if: github.ref != 'refs/heads/ci/ios-toolchain'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tool/ios_check.sh
+          test -d build/ios/iphonesimulator/Runner.app
+          test -d build/ios/iphoneos/Runner.app
+          echo '## FrenchApp iOS' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Local StoreKit and unsigned builds only. No live purchases, signing or upload.' >> "$GITHUB_STEP_SUMMARY"
