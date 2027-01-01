@@ -76,6 +76,32 @@ jobs:
           flutter test --no-pub
           flutter build ios --simulator --debug --no-pub
           test -d build/ios/iphonesimulator/Runner.app
+          # Validate the same native test infrastructure the app will use.
+          simulator="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          choices = [(tuple(map(int, key.split(".iOS-")[-1].split("-"))), device["udid"])
+                     for key, group in devices.items() if ".iOS-" in key
+                     for device in group if device["isAvailable"] and device["name"].startswith("iPhone")]
+          print(max(item for item in choices if item[0][0] >= 17)[1])
+          ')"
+          xcrun simctl bootstatus "$simulator" -b
+          result="$RUNNER_TEMP/Sample.xcresult"
+          xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner \
+            -configuration Debug -destination "platform=iOS Simulator,id=$simulator" \
+            -parallel-testing-enabled NO -only-testing:RunnerTests -resultBundlePath "$result"
+          xcrun xcresulttool get test-results tests --path "$result" | python3 -c '
+          import json, sys
+          def cases(nodes):
+              for node in nodes:
+                  if node.get("nodeType") == "Test Case":
+                      yield node["name"],node["result"]
+                  yield from cases(node.get("children", []))
+          results = list(cases(json.load(sys.stdin)["testNodes"]))
+          print("Native sample tests", results)
+          if not results or any(status != "Passed" for _, status in results):
+              sys.exit("No native sample tests passed or a test was skipped.")
+          '
           flutter build ios --release --no-codesign --no-pub
           test -d build/ios/iphoneos/Runner.app
           echo 'Flutter sample tests and both sample builds passed.' >> "$GITHUB_STEP_SUMMARY"
